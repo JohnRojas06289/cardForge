@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #1a1a24;
+  --accent-gold: #d4af37;
+  --accent-gold-light: #f0d060;
+  --accent-purple: #7c3aed;
+  --text-primary: #f0f0f0;
+  --text-secondary: #8888aa;
+  --border: #2a2a3a;
+  --success: #10b981;
+  --error: #ef4444;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-light: var(--accent-gold-light);
+  --color-accent-purple: var(--accent-purple);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-code);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(124, 58, 237, 0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.16), transparent 20%),
+    var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: white;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .surface-panel {
+    border: 1px solid rgba(42, 42, 58, 0.95);
+    background: linear-gradient(180deg, rgba(26, 26, 36, 0.96), rgba(18, 18, 26, 0.9));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  }
+
+  .gold-ring {
+    box-shadow:
+      inset 0 0 0 1px rgba(240, 208, 96, 0.12),
+      0 0 30px rgba(212, 175, 55, 0.1);
+  }
+
+  .page-shell {
+    width: 100%;
+  }
+
+  .text-fantasy {
+    background: linear-gradient(135deg, #f6df8a 0%, #d4af37 45%, #8b6a12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .rarity-glow-common {
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.35);
+  }
+
+  .rarity-glow-uncommon {
+    box-shadow:
+      inset 0 0 0 1px rgba(74, 222, 128, 0.5),
+      0 0 20px rgba(74, 222, 128, 0.15);
+  }
+
+  .rarity-glow-rare {
+    box-shadow:
+      inset 0 0 0 1px rgba(96, 165, 250, 0.5),
+      0 0 24px rgba(59, 130, 246, 0.18);
+  }
+
+  .rarity-glow-epic {
+    box-shadow:
+      inset 0 0 0 1px rgba(167, 139, 250, 0.55),
+      0 0 30px rgba(124, 58, 237, 0.22);
+  }
+
+  .rarity-glow-legendary {
+    box-shadow:
+      inset 0 0 0 1px rgba(240, 208, 96, 0.65),
+      0 0 36px rgba(212, 175, 55, 0.24);
+  }
+
+  .stat-track {
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
